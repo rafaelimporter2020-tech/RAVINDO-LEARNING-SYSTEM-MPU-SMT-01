@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ravindo Learning System - Sistem Kelistrikan Kapal</title>
+    <style>
+        :root {
+            --primary-dark: #0a2e47;
+            --primary-blue: #0b3c5d;
+            --secondary-blue: #328cc1;
+            --accent-gold: #d9b310;
+            --light-bg: #f4f6f8;
+            --text-dark: #222;
+            --text-light: #f8f9fa;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --hydraulic-green: #1a4d2e;
+            --pneumatic-purple: #5c3d7a;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--light-bg);
+            background-image: linear-gradient(rgba(11, 60, 93, 0.03) 1px, transparent 1px), 
+                            linear-gradient(90deg, rgba(11, 60, 93, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+            color: var(--text-light);
+            text-align: center;
+            padding: 1.5rem 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .logo {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .institution {
+            text-align: left;
+            margin-left: 10px;
+        }
+        
+        .institution h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .institution p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 80px;
+            z-index: 999;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            list-style: none;
+            width: 100%;
+        }
+        
+        .nav-tabs li {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .nav-tabs a {
+            display: block;
+            padding: 14px 10px;
+            text-decoration: none;
+            color: var(--primary-blue);
+            font-weight: 600;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+        
+        .nav-tabs a:hover, .nav-tabs a.active {
+            background: rgba(11, 60, 93, 0.08);
+            border-bottom: 3px solid var(--accent-gold);
+            color: var(--primary-dark);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 25px 20px;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            padding: 25px;
+            transition: var(--transition);
+        }
+        
+        .section:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .section-title {
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title::before {
+            content: "⚓";
+            font-size: 1.4em;
+        }
+        
+        .timeline-container {
+            width: 100%;
+            overflow-x: auto;
+            padding: 20px 0;
+        }
+        
+        .timeline {
+            display: flex;
+            min-width: 2000px;
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-blue);
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+        
+        .timeline-item {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            position: relative;
+            padding-top: 40px;
+            z-index: 2;
+        }
+        
+        .timeline-point {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 24px;
+            height: 24px;
+            background: var(--accent-gold);
+            border: 4px solid var(--primary-blue);
+            border-radius: 50%;
+            z-index: 3;
+        }
+        
+        .timeline-point.practical {
+            background: var(--success);
+        }
+        
+        .timeline-point.theory {
+            background: var(--secondary-blue);
+        }
+        
+        .timeline-label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .timeline-content {
+            background: white;
+            border: 2px solid var(--primary-blue);
+            border-radius: 8px;
+            padding: 12px 8px;
+            font-size: 0.85rem;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-content.practical {
+            border-color: var(--success);
+            background: #e8f5e9;
+        }
+        
+        .timeline-content.theory {
+            border-color: var(--secondary-blue);
+            background: #e3f2fd;
+        }
+        
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .module-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-color: var(--secondary-blue);
+        }
+        
+        .module-header {
+            background: linear-gradient(to right, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .module-header.practical {
+            background: linear-gradient(to right, var(--hydraulic-green), #4a7c59);
+        }
+        
+        .module-body {
+            padding: 20px;
+        }
+        
+        .module-section {
+            margin-bottom: 15px;
+        }
+        
+        .module-section h4 {
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .module-section h4::before {
+            content: "•";
+            color: var(--accent-gold);
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        
+        .module-section ul, .module-section ol {
+            padding-left: 25px;
+            margin-top: 8px;
+        }
+        
+        .module-section li {
+            margin-bottom: 5px;
+        }
+        
+        .safety-box {
+            background: #fff8e1;
+            border-left: 4px solid var(--warning);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+        }
+        
+        .safety-box h4 {
+            color: #e65100;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .safety-box h4::before {
+            content: "⚠️";
+        }
+        
+        .assessment-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        .assessment-table th, .assessment-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .assessment-table th {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+        
+        .assessment-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .progress-container {
+            margin: 25px 0;
+        }
+        
+        .progress-bar {
+            height: 25px;
+            background: #e9ecef;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 8px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--secondary-blue), var(--primary-blue));
+            width: 65%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: width 0.5s ease;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 180px;
+            background: var(--light-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(11, 60, 93, 0.85);
+            color: white;
+            padding: 8px 10px;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary-blue);
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--primary-blue);
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .tab-btn:hover {
+            color: var(--primary-dark);
+        }
+        
+        .tab-btn.active {
+            color: var(--primary-dark);
+        }
+        
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-gold);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .rps-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .rps-table th, .rps-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .rps-table th {
+            background-color: var(--primary-blue);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .rps-table tr:nth-child(even) {
+            background-color: #f8fbff;
+        }
+        
+        .rps-table tr:hover {
+            background-color: #e3f2fd;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+        
+        .checklist-input {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .instructor-note {
+            background: #e3f2fd;
+            border-left: 4px solid var(--secondary-blue);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .instructor-note::before {
+            content: "🔧";
+            position: absolute;
+            left: -15px;
+            top: -15px;
+            background: var(--secondary-blue);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark), #072538);
+            color: var(--text-light);
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 30px;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .creator-info {
+            background: rgba(11, 60, 93, 0.75);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 15px;
+            border: 1px solid rgba(217, 179, 16, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .nav-tabs li {
+                flex: auto;
+                min-width: 120px;
+            }
+            
+            .timeline {
+                min-width: 2800px;
+            }
+            
+            .timeline-item {
+                min-width: 150px;
+                font-size: 0.85rem;
+            }
+            
+            .module-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo-container">
+                <div class="logo">RLS</div>
+                <div class="institution">
+                    <h1>RAVINDO LEARNING SYSTEM</h1>
+                    <p>Kolaborasi Poltekpel Surabaya - Program Studi Teknika</p>
+                </div>
+            </div>
+            <h2>Sistem Kelistrikan Kapal - Semester 1</h2>
+            <p>Modul Pembelajaran Praktik dengan Pendekatan Real Equipment & Simulasi Kapal</p>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-tabs">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#peta-modul">Peta Modul</a></li>
+                <li><a href="#rps">RPS Interaktif</a></li>
+                <li><a href="#teori">Materi Teori</a></li>
+                <li><a href="#praktik">Praktik Workshop</a></li>
+                <li><a href="#galeri">Galeri Foto</a></li>
+                <li><a href="#video">Video Pembelajaran</a></li>
+                <li><a href="#evaluasi">Evaluasi</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <h2 class="section-title">Selamat Datang di Modul Sistem Kelistrikan Kapal</h2>
+            <p style="font-size: 1.1rem; line-height: 1.7; margin-bottom: 20px;">
+                Modul pembelajaran ini dirancang khusus untuk taruna Teknika Semester 1 dengan pendekatan <strong>70% teori dan 30% praktik workshop</strong>. 
+                Anda akan belajar menggunakan peralatan nyata yang ada di kapal dengan simulasi kondisi riil di laboratorium.
+            </p>
+            
+            <div class="instructor-note">
+                <strong>Catatan Instruktur:</strong> Modul ini mengikuti kurikulum Poltekpel Surabaya dan disusun oleh Rafael Sukirno,CE. praktisi maritim dengan 28 tahun pengalaman. 
+                Fokus utama adalah keterampilan praktis yang langsung dapat diterapkan di kapal. Setiap taruna wajib mengikuti prosedur keselamatan kerja tanpa pengecualian.
+            </div>
+            
+            <div class="progress-container">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                    <span><strong>Progress Pembelajaran</strong></span>
+                    <span>65% Selesai</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill">65%</div>
+                </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 25px;">
+                <div class="module-card">
+                    <div class="module-header">
+                        <span>📊</span> RPS Interaktif
+                    </div>
+                    <div class="module-body">
+                        <p>Lihat dan pelajari Rencana Pembelajaran Semester yang terstruktur dengan detail kompetensi yang harus dicapai.</p>
+                        <button onclick="document.querySelector('a[href=\"#rps\"]').click()" style="background: var(--primary-blue); color: white; border: none; padding: 8px 15px; border-radius: 5px; margin-top: 10px; cursor: pointer;">Lihat RPS</button>
+                    </div>
+                </div>
+                
+                <div class="module-card">
+                    <div class="module-header practical">
+                        <span>⚙️</span> Praktik Minggu Ini
+                    </div>
+                    <div class="module-body">
+                        <p><strong>Minggu 7: Starter DOL (Direct On Line)</strong></p>
+                        <p>Pelajari prinsip kerja, pemasangan, dan troubleshooting rangkaian kontrol starter motor DOL.</p>
+                        <button onclick="document.querySelector('a[href=\"#praktik\"]').click()" style="background: var(--hydraulic-green); color: white; border: none; padding: 8px 15px; border-radius: 5px; margin-top: 10px; cursor: pointer;">Mulai Praktik</button>
+                    </div>
+                </div>
+                
+                <div class="module-card">
+                    <div class="module-header">
+                        <span>🎓</span> Capaian Pembelajaran
+                    </div>
+                    <div class="module-body">
+                        <ul>
+                            <li>Mampu mengoperasikan peralatan kelistrikan kapal</li>
+                            <li>Mampu melakukan troubleshooting sistem kelistrikan</li>
+                            <li>Mampu membaca diagram kelistrikan kapal</li>
+                            <li>Mampu melakukan perawatan preventif</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Peta Modul Section -->
+        <section id="peta-modul" class="section">
+            <h2 class="section-title">Peta Modul 16 Minggu</h2>
+            <p style="margin-bottom: 20px; font-weight: 500;">Diagram ini menunjukkan distribusi materi teori (70%) dan praktik workshop (30%) selama 16 minggu pembelajaran:</p>
+            
+            <div class="timeline-container">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-point theory"></div>
+                        <div class="timeline-label">Minggu 1</div>
+                        <div class="timeline-content theory">Pengantar Sistem Kelistrikan Kapal</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point practical"></div>
+                        <div class="timeline-label">Minggu 2</div>
+                        <div class="timeline-content practical">Praktikum Alat Ukur Listrik</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point practical"></div>
+                        <div class="timeline-label">Minggu 3</div>
+                        <div class="timeline-content practical">Operasi Generator Tunggal</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point theory"></div>
+                        <div class="timeline-label">Minggu 4</div>
+                        <div class="timeline-content theory">Sistem Distribusi Daya</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point practical"></div>
+                        <div class="timeline-label">Minggu 5</div>
+                        <div class="timeline-content practical">Motor Listrik Kapal</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point practical"></div>
+                        <div class="timeline-label">Minggu 6</div>
+                        <div class="timeline-content practical">Megger & Insulation Test</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point practical"></div>
+                        <div class="timeline-label">Minggu 7</div>
+                        <div class="timeline-content practical">Starter DOL</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point practical"></div>
+                        <div class="timeline-label">Minggu 8</div>
+                        <div class="timeline-content practical">Praktikum Starter DOL</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point theory"></div>
+                        <div class="timeline-label">Minggu 9</div>
+                        <div class="timeline-content theory">UTS & Review</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point practical"></div>
+                        <div class="timeline-label">Minggu 10</div>
+                        <div class="timeline-content practical">Starter Star-Delta</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point practical"></div>
+                        <div class="timeline-label">Minggu 11</div>
+                        <div class="timeline-content practical">Praktikum Star-Delta</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point practical"></div>
+                        <div class="timeline-label">Minggu 12</div>
+                        <div class="timeline-content practical">Proteksi Sistem</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point practical"></div>
+                        <div class="timeline-label">Minggu 13</div>
+                        <div class="timeline-content practical">Emergency Power System</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point theory"></div>
+                        <div class="timeline-label">Minggu 14</div>
+                        <div class="timeline-content theory">Electrical Drawing</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point practical"></div>
+                        <div class="timeline-label">Minggu 15</div>
+                        <div class="timeline-content practical">Perawatan Panel Kontrol</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-point theory"></div>
+                        <div class="timeline-label">Minggu 16</div>
+                        <div class="timeline-content theory">UAS & Evaluasi Akhir</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="display: flex; justify-content: center; gap: 30px; margin-top: 25px; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <div style="width: 20px; height: 20px; background: var(--secondary-blue); border: 3px solid var(--primary-blue); border-radius: 50%;"></div>
+                    <span>Materi Teori (20%)</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <div style="width: 20px; height: 20px; background: var(--success); border: 3px solid var(--primary-blue); border-radius: 50%;"></div>
+                    <span>Praktik Workshop (80%)</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- RPS Section -->
+        <section id="rps" class="section">
+            <h2 class="section-title">RPS Interaktif - Sistem Kelistrikan Kapal</h2>
+            <p style="margin-bottom: 20px;">Rencana Pembelajaran Semester yang disusun oleh <strong>Rafael Sukirno, CE.</strong> dengan pengalaman 28 tahun di industri & praktisi dunia maritim.</p>
+            
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="rps-umum">Informasi Umum</button>
+                <button class="tab-btn" data-tab="rps-cpmk">CPMK & Sub-CPMK</button>
+                <button class="tab-btn" data-tab="rps-jadwal">Jadwal Pembelajaran</button>
+            </div>
+            
+            <div id="rps-umum" class="tab-content active">
+                <table class="rps-table">
+                    <tr>
+                        <th width="30%">Mata Kuliah</th>
+                        <td>Sistem Kelistrikan Kapal (TKK3102)</td>
+                    </tr>
+                    <tr>
+                        <th>SKS</th>
+                        <td>2 Teori + 4 Praktikum = 6 SKS</td>
+                    </tr>
+                    <tr>
+                        <th>Semester</th>
+                        <td>I (Satu)</td>
+                    </tr>
+                    <tr>
+                        <th>Dosen Pengampu</th>
+                        <td>Rafael Sukirno, CE. (Praktisi 28 tahun, mantan Technical Manager)</td>
+                    </tr>
+                    <tr>
+                        <th>Prasyarat</th>
+                        <td>Tidak ada</td>
+                    </tr>
+                    <tr>
+                        <th>Deskripsi Mata Kuliah</th>
+                        <td>Mata kuliah ini membahas prinsip dasar sistem kelistrikan kapal dengan pendekatan 20% teori dan 80% praktik workshop. Taruna akan belajar menggunakan peralatan nyata di laboratorium dengan simulasi kondisi kapal.</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div id="rps-cpmk" class="tab-content">
+                <h3 style="margin-bottom: 15px; color: var(--primary-blue);">Capaian Pembelajaran Mata Kuliah (CPMK)</h3>
+                <table class="rps-table">
+                    <tr>
+                        <th width="15%">Kode</th>
+                        <th>Deskripsi CPMK</th>
+                    </tr>
+                    <tr>
+                        <td>CPMK-1</td>
+                        <td>Taruna mampu mengoperasikan, memelihara, dan memperbaiki sistem kelistrikan kapal meliputi generator, switchboard, distribusi daya, motor listrik, dan sistem proteksi sesuai standar industri maritim.</td>
+                    </tr>
+                    <tr>
+                        <td>CPMK-2</td>
+                        <td>Taruna memahami desain, karakteristik, prinsip kerja, dan pemilihan komponen sistem kelistrikan kapal serta mampu membaca dan menganalisis gambar teknik kelistrikan kapal.</td>
+                    </tr>
+                </table>
+                
+                <h3 style="margin: 25px 0 15px; color: var(--primary-blue);">Sub-CPMK (10 Kompetensi)</h3>
+                <ol style="padding-left: 25px; line-height: 1.7;">
+                    <li>Mampu menjelaskan prinsip kerja Marine Generator dan prosedur synchronizing</li>
+                    <li>Mampu mengoperasikan Main Switchboard dan Emergency Switchboard kapal</li>
+                    <li>Mampu menganalisis Sistem Distribusi Listrik Kapal dan prinsip proteksi gangguan</li>
+                    <li>Mampu melakukan pengukuran tahanan isolasi dengan Megger</li>
+                    <li>Mampu menganalisis gangguan pada Motor Listrik Kapal dan menentukan prosedur perbaikan</li>
+                    <li>Mampu memahami prinsip kerja Proteksi Overcurrent & Earth Fault</li>
+                    <li>Mampu melakukan troubleshooting starter motor (DOL & Star-Delta)</li>
+                    <li>Mampu memahami konfigurasi dan operasi Emergency Power System</li>
+                    <li>Mampu membaca dan menganalisis Electrical Drawing kapal</li>
+                    <li>Mampu melakukan perawatan preventif pada Panel Kontrol Listrik Kapal</li>
+                </ol>
+            </div>
+            
+            <div id="rps-jadwal" class="tab-content">
+                <h3 style="margin-bottom: 15px; color: var(--primary-blue);">Jadwal Pembelajaran 16 Minggu</h3>
+                <table class="rps-table">
+                    <tr>
+                        <th width="10%">Minggu</th>
+                        <th>Topik Bahasan</th>
+                        <th>Sub-CPMK</th>
+                        <th>Bentuk Pembelajaran</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>Pengantar Sistem Kelistrikan Kapal</td>
+                        <td>1, 2, 3</td>
+                        <td>Teori + Demonstrasi</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Praktikum Alat Ukur Listrik</td>
+                        <td>4</td>
+                        <td>Praktikum Laboratorium</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Operasi Generator Tunggal</td>
+                        <td>1</td>
+                        <td>Praktikum Laboratorium</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Sistem Distribusi Daya</td>
+                        <td>3</td>
+                        <td>Teori + Studi Gambar</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Motor Listrik Kapal</td>
+                        <td>5</td>
+                        <td>Praktikum Laboratorium</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Megger & Insulation Test</td>
+                        <td>4</td>
+                        <td>Praktikum Laboratorium</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Starter DOL (Direct On Line)</td>
+                        <td>7</td>
+                        <td>Teori + Demonstrasi</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>Praktikum Starter DOL</td>
+                        <td>7</td>
+                        <td>Praktikum Laboratorium</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>UTS (Ujian Tengah Semester)</td>
+                        <td>1-7</td>
+                        <td>Ujian Tertulis & Praktik</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>Starter Star-Delta</td>
+                        <td>7</td>
+                        <td>Teori + Demonstrasi</td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td>Praktikum Starter Star-Delta</td>
+                        <td>7</td>
+                        <td>Praktikum Laboratorium</td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td>Proteksi Sistem Kelistrikan</td>
+                        <td>6</td>
+                        <td>Praktikum Laboratorium</td>
+                    </tr>
+                    <tr>
+                        <td>13</td>
+                        <td>Emergency Power System</td>
+                        <td>8</td>
+                        <td>Praktikum Laboratorium</td>
+                    </tr>
+                    <tr>
+                        <td>14</td>
+                        <td>Electrical Drawing Kapal</td>
+                        <td>9</td>
+                        <td>Teori + Latihan</td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td>Perawatan Panel Kontrol</td>
+                        <td>10</td>
+                        <td>Praktikum Laboratorium</td>
+                    </tr>
+                    <tr>
+                        <td>16</td>
+                        <td>UAS (Ujian Akhir Semester)</td>
+                        <td>Semua</td>
+                        <td>Ujian Komprehensif</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+        
+        <!-- Materi Teori Section -->
+        <section id="teori" class="section">
+            <h2 class="section-title">Materi Teori Inti</h2>
+            <p style="margin-bottom: 20px;">Materi teori disajikan secara ringkas dan aplikatif untuk mendukung kegiatan praktikum. Fokus pada konsep yang benar-benar diperlukan di lapangan.</p>
+            
+            <div class="module-grid">
+                <div class="module-card">
+                    <div class="module-header">
+                        <span>⚡</span> Prinsip Dasar Listrik Kapal
+                    </div>
+                    <div class="module-body">
+                        <div class="module-section">
+                            <h4>Konsep Arus Bolak-Balik (AC)</h4>
+                            <p>Pemahaman dasar arus AC, tegangan, frekuensi, dan fase yang digunakan di kapal (440V/60Hz atau 380V/50Hz).</p>
+                        </div>
+                        <div class="module-section">
+                            <h4>Sistem Distribusi Daya</h4>
+                            <p>Skema distribusi daya dari generator ke beban melalui main switchboard, distribution board, dan feeder.</p>
+                        </div>
+                        <div class="module-section">
+                            <h4>Proteksi Sistem</h4>
+                            <p>Jenis proteksi: overcurrent, short circuit, earth fault, dan under voltage protection.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="module-card">
+                    <div class="module-header">
+                        <span>🔌</span> Komponen Utama Sistem
+                    </div>
+                    <div class="module-body">
+                        <div class="module-section">
+                            <h4>Marine Generator</h4>
+                            <p>Prinsip kerja generator AC, excitasi, voltage regulator, dan synchronizing.</p>
+                        </div>
+                        <div class="module-section">
+                            <h4>Switchboard</h4>
+                            <p>Struktur main switchboard, emergency switchboard, dan panel distribusi.</p>
+                        </div>
+                        <div class="module-section">
+                            <h4>Motor Listrik Kapal</h4>
+                            <p>Jenis motor induksi 3 fasa, karakteristik torsi, dan aplikasi di kapal.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="module-card">
+                    <div class="module-header">
+                        <span>📊</span> Diagram Kelistrikan Kapal
+                    </div>
+                    <div class="module-body">
+                        <div class="module-section">
+                            <h4>Single Line Diagram</h4>
+                            <p>Simbol dan notasi standar, alur distribusi daya, dan titik proteksi.</p>
+                        </div>
+                        <div class="module-section">
+                            <h4>Wiring Diagram</h4>
+                            <p>Diagram koneksi fisik komponen, nomor kabel, dan terminal.</p>
+                        </div>
+                        <div class="module-section">
+                            <h4>Schematic Diagram</h4>
+                            <p>Diagram rangkaian kontrol dengan simbol standar IEC.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="instructor-note">
+                <strong>Penting:</strong> Materi teori hanya sebagai pendukung praktikum. Setiap konsep teori harus diikuti dengan demonstrasi atau praktik langsung menggunakan peralatan nyata. 
+                Taruna yang hanya mengandalkan teori tanpa praktik tidak akan siap menghadapi kondisi riil di kapal.
+            </div>
+        </section>
+        
+        <!-- Praktik Workshop Section -->
+        <section id="praktik" class="section">
+            <h2 class="section-title">Modul Praktik Workshop Minggu ke-7</h2>
+            <p style="margin-bottom: 20px; font-weight: 500;">Fokus: Starter DOL (Direct On Line) - Pemasangan, Operasi, dan Troubleshooting</p>
+            
+            <div class="module-card">
+                <div class="module-header practical">
+                    <span>🔧</span> Praktikum Starter DOL (Direct On Line)
+                </div>
+                <div class="module-body">
+                    <div class="module-section">
+                        <h4>1. Tujuan Praktik</h4>
+                        <ul>
+                            <li>Mampu memahami prinsip kerja starter DOL untuk motor listrik kapal</li>
+                            <li>Mampu memasang rangkaian kontrol starter DOL sesuai diagram wiring</li>
+                            <li>Mampu mengoperasikan starter DOL dengan prosedur yang benar</li>
+                            <li>Mampu melakukan troubleshooting gangguan umum pada rangkaian starter DOL</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="module-section">
+                        <h4>2. Alat & Bahan</h4>
+                        <ul>
+                            <li>Panel praktikum starter motor dengan rel terminal</li>
+                            <li>Magnetic contactor 3 fasa (220V coil)</li>
+                            <li>Thermal overload relay (setting sesuai motor)</li>
+                            <li>Push button START (NO) dan STOP (NC)</li>
+                            <li>Lampu indikator ON dan TRIP</li>
+                            <li>Motor induksi 3 fasa kecil (1 HP, 380V)</li>
+                            <li>MCB 3 fasa (10A)</li>
+                            <li>Kabel jumper dan kabel daya</li>
+                            <li>Multimeter dan obeng set</li>
+                            <li>Alat pelindung diri (APD): sepatu safety, sarung tangan isolasi</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="module-section">
+                        <h4>3. Gambar/Skema Rangkaian</h4>
+                        <div style="background: white; border: 2px solid var(--primary-blue); border-radius: 8px; padding: 15px; margin: 15px 0; text-align: center;">
+                            <div style="font-weight: bold; margin-bottom: 10px; color: var(--primary-blue);">Diagram Wiring Starter DOL</div>
+                            <div style="background: #f0f7ff; border: 1px dashed #0b3c5d; border-radius: 6px; padding: 40px 20px; margin: 10px 0;">
+                                <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+                                    <div style="text-align: center;">
+                                        <div style="width: 80px; height: 80px; background: #e3f2fd; border: 2px solid var(--secondary-blue); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; font-weight: bold;">MCB</div>
+                                        <div style="font-size: 0.85rem;">Pengaman Arus Lebih</div>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <div style="width: 80px; height: 80px; background: #e8f5e9; border: 2px solid var(--success); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; font-weight: bold;">K</div>
+                                        <div style="font-size: 0.85rem;">Contactor</div>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <div style="width: 80px; height: 80px; background: #fff3e0; border: 2px solid #ffa726; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; font-weight: bold;">OL</div>
+                                        <div style="font-size: 0.85rem;">Overload Relay</div>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <div style="width: 80px; height: 80px; background: #f3e5f5; border: 2px solid var(--pneumatic-purple); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; font-weight: bold;">M</div>
+                                        <div style="font-size: 0.85rem;">Motor 3 Fasa</div>
+                                    </div>
+                                </div>
+                                <div style="margin-top: 15px; padding: 10px; background: #e3f2fd; border-radius: 6px; font-size: 0.9rem;">
+                                    Rangkaian Kontrol: START → K (NO) → OL (NC) → STOP → Coil K
+                                </div>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: #555;">Gambar 1: Diagram wiring lengkap starter DOL dengan power circuit dan control circuit</p>
+                        </div>
+                    </div>
+                    
+                    <div class="module-section">
+                        <h4>4. Langkah Kerja Detail</h4>
+                        <ol>
+                            <li><strong>Persiapan:</strong> Pastikan semua peralatan dalam kondisi baik dan sumber daya dalam keadaan OFF.</li>
+                            <li><strong>Pemasangan komponen:</strong> Susun komponen pada panel sesuai layout yang direncanakan.</li>
+                            <li><strong>Pemasangan power circuit:</strong> Hubungkan MCB → Contactor (L1,L2,L3) → Overload → Motor (T1,T2,T3).</li>
+                            <li><strong>Pemasangan control circuit:</strong> Hubungkan fuse → STOP (NC) → START (NO) → Contactor auxiliary (NO) → Overload (NC) → Coil contactor → Netral.</li>
+                            <li><strong>Pemasangan indikator:</strong> Pasang lampu indikator RUN paralel dengan coil contactor.</li>
+                            <li><strong>Pemeriksaan:</strong> Periksa semua koneksi, pastikan tidak ada kabel yang longgar atau salah sambung.</li>
+                            <li><strong>Pengujian tanpa beban:</strong> Hidupkan MCB, tekan START (motor harus berputar), tekan STOP (motor berhenti).</li>
+                            <li><strong>Pengujian dengan beban:</strong> Hubungkan motor ke beban ringan, uji operasi start dan stop.</li>
+                            <li><strong>Simulasi gangguan:</strong> Buat gangguan simulasi (kabel putus, kontak kotor) dan latihan troubleshooting.</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="safety-box">
+                        <h4>Keselamatan Kerja</h4>
+                        <ul>
+                            <li><strong>WAJIB</strong> menggunakan APD lengkap sebelum memulai praktikum</li>
+                            <li>Pastikan sumber daya dalam kondisi OFF saat melakukan pemasangan kabel</li>
+                            <li>Lakukan pemeriksaan visual sebelum menghidupkan sistem</li>
+                            <li>Jangan menyentuh terminal bertegangan saat sistem hidup</li>
+                            <li>Segera matikan MCB jika terjadi percikan api atau bau terbakar</li>
+                            <li>Laporkan segera kepada instruktur jika menemukan kondisi tidak aman</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="module-section">
+                        <h4>6. Tugas Taruna</h4>
+                        <ul>
+                            <li>Buat laporan praktikum dengan diagram wiring yang benar</li>
+                            <li>Jelaskan prinsip kerja holding contact pada rangkaian kontrol</li>
+                            <li>Identifikasi minimal 3 jenis gangguan yang mungkin terjadi pada starter DOL</li>
+                            <li>Buat prosedur troubleshooting untuk gangguan motor tidak bisa start</li>
+                            <li>Rekam video singkat demonstrasi operasi starter DOL (opsional)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="module-section">
+                        <h4>7. Lembar Penilaian Praktik</h4>
+                        <table class="assessment-table">
+                            <tr>
+                                <th width="50%">Aspek Penilaian</th>
+                                <th width="25%">Bobot</th>
+                                <th width="25%">Skor (1-5)</th>
+                            </tr>
+                            <tr>
+                                <td>Persiapan alat dan APD</td>
+                                <td>10%</td>
+                                <td><input type="number" min="1" max="5" style="width: 50px; padding: 3px;"></td>
+                            </tr>
+                            <tr>
+                                <td>Keakuratan pemasangan rangkaian</td>
+                                <td>25%</td>
+                                <td><input type="number" min="1" max="5" style="width: 50px; padding: 3px;"></td>
+                            </tr>
+                            <tr>
+                                <td>Prosedur operasi yang benar</td>
+                                <td>20%</td>
+                                <td><input type="number" min="1" max="5" style="width: 50px; padding: 3px;"></td>
+                            </tr>
+                            <tr>
+                                <td>Kemampuan troubleshooting</td>
+                                <td>25%</td>
+                                <td><input type="number" min="1" max="5" style="width: 50px; padding: 3px;"></td>
+                            </tr>
+                            <tr>
+                                <td>Laporan praktikum</td>
+                                <td>20%</td>
+                                <td><input type="number" min="1" max="5" style="width: 50px; padding: 3px;"></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total</strong></td>
+                                <td><strong>100%</strong></td>
+                                <td><strong id="total-score">-</strong></td>
+                            </tr>
+                        </table>
+                        <p style="margin-top: 10px; font-weight: bold;">Kriteria: A (4.5-5.0) | B (3.5-4.4) | C (2.5-3.4) | D (1.5-2.4) | E (&lt;1.5)</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; text-align: center;">
+                <button onclick="alert('Modul praktikum minggu berikutnya akan dibuka setelah menyelesaikan modul ini!')" style="background: linear-gradient(to right, var(--primary-blue), var(--secondary-blue)); color: white; border: none; padding: 14px 45px; font-size: 1.1rem; border-radius: 50px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">Lanjut ke Minggu 8: Praktikum Starter DOL Lanjutan</button>
+            </div>
+        </section>
+        
+        <!-- Galeri Foto Section -->
+        <section id="galeri" class="section">
+            <h2 class="section-title">Galeri Foto Peralatan & Panel Listrik</h2>
+            <p style="margin-bottom: 20px;">Koleksi foto peralatan dan panel kelistrikan kapal yang digunakan dalam praktikum laboratorium.</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div style="width:100%;height:100%;background:linear-gradient(45deg, #0b3c5d, #328cc1);display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;font-size:0.9rem;text-align:center;padding:10px;">Main Switchboard Kapal Tanker</div>
+                    <div class="gallery-caption">Main Switchboard</div>
+                </div>
+                <div class="gallery-item">
+                    <div style="width:100%;height:100%;background:linear-gradient(45deg, #1a4d2e, #4a7c59);display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;font-size:0.9rem;text-align:center;padding:10px;">Panel Kontrol Generator dengan Synchronizing System</div>
+                    <div class="gallery-caption">Generator Control Panel</div>
+                </div>
+                <div class="gallery-item">
+                    <div style="width:100%;height:100%;background:linear-gradient(45deg, #5c3d7a, #8c6da9);display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;font-size:0.9rem;text-align:center;padding:10px;">Motor Listrik Induksi 3 Fasa untuk Pompa Ballast</div>
+                    <div class="gallery-caption">Motor Listrik Kapal</div>
+                </div>
+                <div class="gallery-item">
+                    <div style="width:100%;height:100%;background:linear-gradient(45deg, #d9b310, #a67c00);display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;font-size:0.9rem;text-align:center;padding:10px;">Panel Starter DOL dan Star-Delta di Engine Room</div>
+                    <div class="gallery-caption">Starter Panel</div>
+                </div>
+                <div class="gallery-item">
+                    <div style="width:100%;height:100%;background:linear-gradient(45deg, #0b3c5d, #1a4d2e);display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;font-size:0.9rem;text-align:center;padding:10px;">Alat Ukur Megger untuk Pengukuran Tahanan Isolasi</div>
+                    <div class="gallery-caption">Megger Tester</div>
+                </div>
+                <div class="gallery-item">
+                    <div style="width:100%;height:100%;background:linear-gradient(45deg, #328cc1, #5c3d7a);display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;font-size:0.9rem;text-align:center;padding:10px;">Emergency Switchboard dengan Battery Charger</div>
+                    <div class="gallery-caption">Emergency Switchboard</div>
+                </div>
+                <div class="gallery-item">
+                    <div style="width:100%;height:100%;background:linear-gradient(45deg, #4a7c59, #d9b310);display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;font-size:0.9rem;text-align:center;padding:10px;">Distribution Board untuk Lighting dan Power</div>
+                    <div class="gallery-caption">Distribution Board</div>
+                </div>
+                <div class="gallery-item">
+                    <div style="width:100%;height:100%;background:linear-gradient(45deg, #8c6da9, #0b3c5d);display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;font-size:0.9rem;text-align:center;padding:10px;">Panel Kontrol Pompa dengan Indikator Level dan Pressure</div>
+                    <div class="gallery-caption">Pump Control Panel</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; background: #e3f2fd; border-radius: 10px; padding: 20px; text-align: center;">
+                <h3 style="color: var(--primary-blue); margin-bottom: 15px;">Diagram Sistem Kelistrikan Kapal</h3>
+                <div style="background: white; border: 2px solid var(--primary-blue); border-radius: 8px; padding: 25px; margin: 15px 0; min-height: 300px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                    <div style="font-size: 1.3rem; font-weight: bold; color: var(--primary-blue); margin-bottom: 15px;">Single Line Diagram Sistem Kelistrikan Kapal</div>
+                    <div style="width: 90%; height: 200px; background: #f0f7ff; border: 2px dashed var(--secondary-blue); border-radius: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative;">
+                        <div style="position: absolute; top: 20px; left: 5%; width: 90%; display: flex; justify-content: space-between;">
+                            <div style="text-align: center;">
+                                <div style="width: 60px; height: 60px; background: #e8f5e9; border: 2px solid var(--success); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 10px;">G1</div>
+                                <div style="font-size: 0.8rem;">Generator 1</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 60px; height: 60px; background: #e8f5e9; border: 2px solid var(--success); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 10px;">G2</div>
+                                <div style="font-size: 0.8rem;">Generator 2</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 60px; height: 60px; background: #e8f5e9; border: 2px solid var(--success); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 10px;">G3</div>
+                                <div style="font-size: 0.8rem;">Generator 3</div>
+                            </div>
+                        </div>
+                        
+                        <div style="position: absolute; top: 90px; left: 5%; width: 90%; background: var(--primary-blue); height: 3px;"></div>
+                        
+                        <div style="position: absolute; top: 110px; left: 10%; width: 80%; display: flex; justify-content: space-between;">
+                            <div style="text-align: center; width: 30%;">
+                                <div style="width: 70px; height: 40px; background: #fff3e0; border: 2px solid #ffa726; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 10px;">MSB</div>
+                                <div style="font-size: 0.75rem;">Main Switchboard</div>
+                            </div>
+                            <div style="text-align: center; width: 30%;">
+                                <div style="width: 70px; height: 40px; background: #f3e5f5; border: 2px solid var(--pneumatic-purple); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 10px;">ESB</div>
+                                <div style="font-size: 0.75rem;">Emergency SB</div>
+                            </div>
+                        </div>
+                        
+                        <div style="position: absolute; bottom: 40px; left: 5%; width: 90%; display: flex; justify-content: space-between;">
+                            <div style="text-align: center; width: 22%;">
+                                <div style="width: 50px; height: 30px; background: #e3f2fd; border: 1px solid var(--secondary-blue); border-radius: 4px; margin-bottom: 5px;"></div>
+                                <div style="width: 50px; height: 30px; background: #e3f2fd; border: 1px solid var(--secondary-blue); border-radius: 4px; margin-bottom: 5px;"></div>
+                                <div style="font-size: 0.7rem;">Deck Machinery</div>
+                            </div>
+                            <div style="text-align: center; width: 22%;">
+                                <div style="width: 50px; height: 30px; background: #e3f2fd; border: 1px solid var(--secondary-blue); border-radius: 4px; margin-bottom: 5px;"></div>
+                                <div style="width: 50px; height: 30px; background: #e3f2fd; border: 1px solid var(--secondary-blue); border-radius: 4px; margin-bottom: 5px;"></div>
+                                <div style="font-size: 0.7rem;">Engine Room</div>
+                            </div>
+                            <div style="text-align: center; width: 22%;">
+                                <div style="width: 50px; height: 30px; background: #e3f2fd; border: 1px solid var(--secondary-blue); border-radius: 4px; margin-bottom: 5px;"></div>
+                                <div style="width: 50px; height: 30px; background: #e3f2fd; border: 1px solid var(--secondary-blue); border-radius: 4px; margin-bottom: 5px;"></div>
+                                <div style="font-size: 0.7rem;">Accommodation</div>
+                            </div>
+                            <div style="text-align: center; width: 22%;">
+                                <div style="width: 50px; height: 30px; background: #e3f2fd; border: 1px solid var(--secondary-blue); border-radius: 4px; margin-bottom: 5px;"></div>
+                                <div style="width: 50px; height: 30px; background: #e3f2fd; border: 1px solid var(--secondary-blue); border-radius: 4px; margin-bottom: 5px;"></div>
+                                <div style="font-size: 0.7rem;">Navigation</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 15px; font-size: 0.9rem; color: #555;">Gambar: Diagram satu garis sistem distribusi daya kapal dengan 3 generator, main switchboard, dan emergency switchboard</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Video Pembelajaran Section -->
+        <section id="video" class="section">
+            <h2 class="section-title">Video Pembelajaran</h2>
+            <p style="margin-bottom: 20px;">Video tutorial praktikum dan penjelasan konsep oleh instruktur berpengalaman.</p>
+            
+            <div class="module-grid">
+                <div class="module-card">
+                    <div class="module-header" style="background: linear-gradient(to right, #c53030, #e53e3e);">
+                        <span>▶️</span> Operasi Generator & Synchronizing
+                    </div>
+                    <div class="module-body">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/6c8B8mR4J4g" title="Operasi Generator Kapal" allowfullscreen></iframe>
+                        </div>
+                        <p><strong>Durasi:</strong> 15:24 menit</p>
+                        <p>Penjelasan prosedur start generator, sinkronisasi paralel, dan transfer beban oleh Rafael Sukirno.</p>
+                    </div>
+                </div>
+                
+                <div class="module-card">
+                    <div class="module-header practical">
+                        <span>▶️</span> Praktikum Starter DOL
+                    </div>
+                    <div class="module-body">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/5kYR8yZ7XqE" title="Praktikum Starter DOL" allowfullscreen></iframe>
+                        </div>
+                        <p><strong>Durasi:</strong> 18:47 menit</p>
+                        <p>Demonstrasi pemasangan, operasi, dan troubleshooting rangkaian kontrol starter DOL untuk motor pompa kapal.</p>
+                    </div>
+                </div>
+                
+                <div class="module-card">
+                    <div class="module-header" style="background: linear-gradient(to right, #2c5282, #4299e1);">
+                        <span>▶️</span> Pengukuran dengan Megger
+                    </div>
+                    <div class="module-body">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/8uE0Zfz3S4Y" title="Pengukuran Isolasi dengan Megger" allowfullscreen></iframe>
+                        </div>
+                        <p><strong>Durasi:</strong> 12:36 menit</p>
+                        <p>Tata cara pengukuran tahanan isolasi kabel dan motor listrik menggunakan Megger untuk memastikan keamanan sistem.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <h3 style="color: var(--primary-blue); margin-bottom: 15px;">Koleksi Video Lengkap</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                    <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow);">
+                        <div style="background: #2d3748; height: 150px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">Star-Delta Starter Operation</div>
+                        <div style="padding: 15px;">
+                            <p style="font-weight: 600;">Minggu 10-11</p>
+                            <p>Penjelasan prinsip kerja dan perpindahan dari hubungan STAR ke DELTA.</p>
+                        </div>
+                    </div>
+                    <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow);">
+                        <div style="background: #2d3748; height: 150px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">Emergency Power System</div>
+                        <div style="padding: 15px;">
+                            <p style="font-weight: 600;">Minggu 13</p>
+                            <p>Prosedur start emergency generator saat blackout dan transfer beban darurat.</p>
+                        </div>
+                    </div>
+                    <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow);">
+                        <div style="background: #2d3748; height: 150px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">Reading Electrical Diagrams</div>
+                        <div style="padding: 15px;">
+                            <p style="font-weight: 600;">Minggu 14</p>
+                            <p>Cara membaca single line diagram, wiring diagram, dan schematic diagram kapal.</p>
+                        </div>
+                    </div>
+                    <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow);">
+                        <div style="background: #2d3748; height: 150px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">Panel Maintenance Procedure</div>
+                        <div style="padding: 15px;">
+                            <p style="font-weight: 600;">Minggu 15</p>
+                            <p>Prosedur perawatan preventif panel kontrol listrik kapal sesuai jadwal.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Evaluasi Section -->
+        <section id="evaluasi" class="section">
+            <h2 class="section-title">Evaluasi & Checklist Praktik</h2>
+            <p style="margin-bottom: 20px;">Evaluasi kompetensi dan checklist kelengkapan praktikum untuk setiap modul.</p>
+            
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="kuis">Kuis Mingguan</button>
+                <button class="tab-btn" data-tab="checklist">Checklist Praktik</button>
+                <button class="tab-btn" data-tab="hasil">Hasil Evaluasi</button>
+            </div>
+            
+            <div id="kuis" class="tab-content active">
+                <h3 style="margin-bottom: 20px; color: var(--primary-blue);">Kuis: Starter DOL (Minggu 7)</h3>
+                <div style="background: white; border-radius: 10px; padding: 25px; box-shadow: var(--shadow);">
+                    <div style="margin-bottom: 20px;">
+                        <p><strong>1. Apa kepanjangan dari DOL dalam konteks starter motor?</strong></p>
+                        <div style="margin-left: 20px; margin-top: 10px;">
+                            <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                                <input type="radio" name="q1" value="a"> a) Direct On Line
+                            </label>
+                            <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                                <input type="radio" name="q1" value="b"> b) Direct Off Line
+                            </label>
+                            <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                                <input type="radio" name="q1" value="c"> c) Delay On Load
+                            </label>
+                            <label style="display: block; cursor: pointer;">
+                                <input type="radio" name="q1" value="d"> d) Digital Output Logic
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <p><strong>2. Komponen apa yang berfungsi sebagai pengaman beban lebih pada starter DOL?</strong></p>
+                        <div style="margin-left: 20px; margin-top: 10px;">
+                            <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                                <input type="radio" name="q2" value="a"> a) MCB
+                            </label>
+                            <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                                <input type="radio" name="q2" value="b"> b) Magnetic Contactor
+                            </label>
+                            <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                                <input type="radio" name="q2" value="c"> c) Thermal Overload Relay
+                            </label>
+                            <label style="display: block; cursor: pointer;">
+                                <input type="radio" name="q2" value="d"> d) Push Button STOP
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <p><strong>3. Mengapa push button STOP menggunakan kontak Normally Closed (NC)?</strong></p>
+                        <div style="margin-left: 20px; margin-top: 10px;">
+                            <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                                <input type="radio" name="q3" value="a"> a) Agar lebih hemat kabel
+                            </label>
+                            <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                                <input type="radio" name="q3" value="b"> b) Untuk alasan keamanan (jika kabel putus, sistem akan berhenti)
+                            </label>
+                            <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                                <input type="radio" name="q3" value="c"> c) Karena harganya lebih murah
+                            </label>
+                            <label style="display: block; cursor: pointer;">
+                                <input type="radio" name="q3" value="d"> d) Agar lampu indikator menyala saat motor berhenti
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <p><strong>4. Apa fungsi dari auxiliary contact (NO) yang diparalel dengan push button START?</strong></p>
+                        <div style="margin-left: 20px; margin-top: 10px;">
+                            <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                                <input type="radio" name="q4" value="a"> a) Sebagai pengaman lebih
+                            </label>
+                            <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                                <input type="radio" name="q4" value="b"> b) Untuk mempertahankan kontak ON setelah tombol START dilepas (holding circuit)
+                            </label>
+                            <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                                <input type="radio" name="q4" value="c"> c) Untuk mengaktifkan lampu indikator
+                            </label>
+                            <label style="display: block; cursor: pointer;">
+                                <input type="radio" name="q4" value="d"> d) Sebagai interlock dengan sistem lain
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <p><strong>5. Apa yang terjadi jika terjadi gangguan beban lebih (overload) pada motor?</strong></p>
+                        <div style="margin-left: 20px; margin-top: 10px;">
+                            <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                                <input type="radio" name="q5" value="a"> a) MCB akan trip memutus arus ke motor
+                            </label>
+                            <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                                <input type="radio" name="q5" value="b"> b) Thermal overload relay akan trip memutus rangkaian kontrol
+                            </label>
+                            <label style="display: block; margin-bottom: 8px; cursor: pointer;">
+                                <input type="radio" name="q5" value="c"> c) Motor akan berputar lebih cepat
+                            </label>
+                            <label style="display: block; cursor: pointer;">
+                                <input type="radio" name="q5" value="d"> d) Push button START akan rusak
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button onclick="evaluateQuiz()" style="background: var(--primary-blue); color: white; border: none; padding: 12px 35px; font-size: 1.1rem; border-radius: 50px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); margin-top: 10px;">Submit Jawaban</button>
+                </div>
+            </div>
+            
+            <div id="checklist" class="tab-content">
+                <h3 style="margin-bottom: 20px; color: var(--primary-blue);">Checklist Praktikum Starter DOL</h3>
+                <p style="margin-bottom: 15px; font-weight: 500;">Centang setiap item yang telah diselesaikan dengan kompeten:</p>
+                
+                <div style="background: white; border-radius: 10px; padding: 25px; box-shadow: var(--shadow);">
+                    <div class="checklist-item">
+                        <input type="checkbox" class="checklist-input" id="cl1">
+                        <label for="cl1">Memahami prinsip kerja starter DOL dan komponen-komponennya</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" class="checklist-input" id="cl2">
+                        <label for="cl2">Mampu membaca diagram wiring starter DOL (power circuit & control circuit)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" class="checklist-input" id="cl3">
+                        <label for="cl3">Mampu memasang komponen pada panel sesuai layout yang direncanakan</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" class="checklist-input" id="cl4">
+                        <label for="cl4">Mampu menyambung power circuit dengan benar (MCB → Contactor → OL → Motor)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" class="checklist-input" id="cl5">
+                        <label for="cl5">Mampu menyambung control circuit dengan benar (STOP → START → Holding → OL → Coil)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" class="checklist-input" id="cl6">
+                        <label for="cl6">Mampu mengoperasikan starter DOL dengan prosedur yang benar dan aman</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" class="checklist-input" id="cl7">
+                        <label for="cl7">Mampu melakukan troubleshooting gangguan simulasi pada rangkaian</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" class="checklist-input" id="cl8">
+                        <label for="cl8">Memahami prosedur keselamatan kerja saat bekerja dengan listrik</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" class="checklist-input" id="cl9">
+                        <label for="cl9">Mampu membuat laporan praktikum dengan diagram dan analisis yang benar</label>
+                    </div>
+                    
+                    <div style="margin-top: 25px; padding-top: 15px; border-top: 2px solid var(--primary-blue);">
+                        <p style="margin-bottom: 10px;"><strong>Tanda Tangan Instruktur:</strong></p>
+                        <div style="background: #f8f9fa; border: 2px dashed #0b3c5d; border-radius: 8px; height: 60px; margin-bottom: 15px;"></div>
+                        <p><strong>Nama Instruktur:</strong> Rafael Sukirno, S.T., M.Mar.Eng.</p>
+                        <p><strong>Tanggal:</strong> <span id="current-date"></span></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="hasil" class="tab-content">
+                <h3 style="margin-bottom: 20px; color: var(--primary-blue);">Hasil Evaluasi Pembelajaran</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 30px;">
+                    <div style="background: white; border-radius: 12px; padding: 25px; box-shadow: var(--shadow); text-align: center; border-top: 4px solid var(--success);">
+                        <div style="font-size: 3.5rem; font-weight: bold; color: var(--success); margin-bottom: 10px;">85%</div>
+                        <div style="font-size: 1.3rem; font-weight: 600; margin-bottom: 5px;">Nilai Rata-Rata</div>
+                        <div style="color: #555;">Dari semua modul yang telah diselesaikan</div>
+                    </div>
+                    
+                    <div style="background: white; border-radius: 12px; padding: 25px; box-shadow: var(--shadow); text-align: center; border-top: 4px solid var(--secondary-blue);">
+                        <div style="font-size: 3.5rem; font-weight: bold; color: var(--secondary-blue); margin-bottom: 10px;">10/16</div>
+                        <div style="font-size: 1.3rem; font-weight: 600; margin-bottom: 5px;">Modul Selesai</div>
+                        <div style="color: #555;">Dari total 16 modul pembelajaran</div>
+                    </div>
+                    
+                    <div style="background: white; border-radius: 12px; padding: 25px; box-shadow: var(--shadow); text-align: center; border-top: 4px solid var(--accent-gold);">
+                        <div style="font-size: 3.5rem; font-weight: bold; color: var(--accent-gold); margin-bottom: 10px;">B</div>
+                        <div style="font-size: 1.3rem; font-weight: 600; margin-bottom: 5px;">Predikat Saat Ini</div>
+                        <div style="color: #555;">Berdasarkan nilai praktikum dan teori</div>
+                    </div>
+                </div>
+                
+                <h4 style="margin: 25px 0 15px; color: var(--primary-blue);">Rincian Nilai per Modul</h4>
+                <table class="rps-table">
+                    <tr>
+                        <th width="25%">Modul Praktikum</th>
+                        <th width="20%">Status</th>
+                        <th width="20%">Nilai</th>
+                        <th>Keterangan</th>
+                    </tr>
+                    <tr>
+                        <td>Pengantar Sistem Kelistrikan</td>
+                        <td style="color: var(--success); font-weight: bold;">✓ Selesai</td>
+                        <td>88</td>
+                        <td>Baik - Pemahaman konsep dasar sangat baik</td>
+                    </tr>
+                    <tr>
+                        <td>Praktikum Alat Ukur Listrik</td>
+                        <td style="color: var(--success); font-weight: bold;">✓ Selesai</td>
+                        <td>92</td>
+                        <td>Sangat Baik - Terampil menggunakan multimeter dan clamp meter</td>
+                    </tr>
+                    <tr>
+                        <td>Operasi Generator Tunggal</td>
+                        <td style="color: var(--success); font-weight: bold;">✓ Selesai</td>
+                        <td>85</td>
+                        <td>Baik - Mampu mengoperasikan generator dengan prosedur benar</td>
+                    </tr>
+                    <tr>
+                        <td>Sistem Distribusi Daya</td>
+                        <td style="color: var(--success); font-weight: bold;">✓ Selesai</td>
+                        <td>80</td>
+                        <td>Baik - Memahami konsep distribusi daya kapal</td>
+                    </tr>
+                    <tr>
+                        <td>Motor Listrik Kapal</td>
+                        <td style="color: var(--success); font-weight: bold;">✓ Selesai</td>
+                        <td>87</td>
+                        <td>Baik - Mampu mengidentifikasi jenis motor dan aplikasinya</td>
+                    </tr>
+                    <tr>
+                        <td>Megger & Insulation Test</td>
+                        <td style="color: var(--success); font-weight: bold;">✓ Selesai</td>
+                        <td>90</td>
+                        <td>Sangat Baik - Terampil melakukan pengukuran isolasi</td>
+                    </tr>
+                    <tr>
+                        <td>Starter DOL</td>
+                        <td style="color: var(--warning); font-weight: bold;">◉ Sedang Dikerjakan</td>
+                        <td>-</td>
+                        <td>Modul sedang dikerjakan - silakan selesaikan kuis dan checklist</td>
+                    </tr>
+                    <tr>
+                        <td>Praktikum Starter DOL</td>
+                        <td style="color: #dc3545; font-weight: bold;">✕ Belum Dimulai</td>
+                        <td>-</td>
+                        <td>Akan dibuka setelah menyelesaikan modul Starter DOL</td>
+                    </tr>
+                </table>
+                
+                <div style="margin-top: 30px; background: #e3f2fd; border-radius: 12px; padding: 25px;">
+                    <h4 style="color: var(--primary-blue); margin-bottom: 15px;">Rekomendasi Instruktur</h4>
+                    <p style="line-height: 1.7;">
+                        <strong>Rafael Sukirno,CE.:</strong> "Taruna menunjukkan kemajuan yang baik dalam pemahaman sistem kelistrikan kapal. 
+                        Fokuskan perhatian pada aspek praktikum terutama pada troubleshooting starter motor. 
+                        Lakukan simulasi gangguan lebih sering untuk meningkatkan kecepatan diagnosis masalah. 
+                        Pertahankan disiplin dalam mengikuti prosedur keselamatan kerja tanpa kompromi."
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <h3>RAVINDO LEARNING SYSTEM</h3>
+            <p>Sistem Pembelajaran Terintegrasi untuk Komunitas Pelaut & Taruna Maritim</p>
+            
+            <div class="creator-info">
+                <p><strong>Dibuat oleh:</strong> Rafael Sukirno, S.T., M.Mar.Eng.</p>
+                <p>Praktisi 28 tahun di maritime industri, mantan Technical Manager, Konsultan Marine, dan Dosen</p>
+                <p><strong>Alamat:</strong> Surabaya, Telp: 082143264020</p>
+                <p><strong>Tahun:</strong> 2026 | <strong>Didukung oleh:</strong> The Maritime Survival Teams Surabaya</p>
+            </div>
+            
+            <p style="margin-top: 20px; font-weight: 500;">&copy; 2026 RAVINDO LEARNING SYSTEM - Marine Electrical & Hydraulic Training. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Navigation tab functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current date in checklist
+            const now = new Date();
+            document.getElementById('current-date').textContent = now.toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            
+            // Navigation tabs
+            const navLinks = document.querySelectorAll('nav a');
+            const sections = document.querySelectorAll('.section');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Update active nav link
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show selected section
+                    const targetId = this.getAttribute('href').substring(1);
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                        if(section.id === targetId) {
+                            section.classList.add('active');
+                        }
+                    });
+                    
+                    // Scroll to section
+                    document.getElementById(targetId).scrollIntoView({behavior: 'smooth'});
+                });
+            });
+            
+            // RPS tabs
+            const rpsTabs = document.querySelectorAll('[data-tab]');
+            rpsTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Update active tab button
+                    document.querySelectorAll('.tab-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Show selected tab content
+                    const tabId = this.getAttribute('data-tab');
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                        if(content.id === tabId) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // Evaluasi tabs
+            const evalTabs = document.querySelectorAll('.tabs .tab-btn');
+            evalTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Update active tab button
+                    this.parentElement.querySelectorAll('.tab-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Show selected tab content
+                    const tabId = this.getAttribute('data-tab');
+                    this.closest('.section').querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                        if(content.id === tabId) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // Quiz evaluation
+            window.evaluateQuiz = function() {
+                const answers = {
+                    q1: 'a',
+                    q2: 'c',
+                    q3: 'b',
+                    q4: 'b',
+                    q5: 'b'
+                };
+                
+                let score = 0;
+                let answered = 0;
+                
+                Object.keys(answers).forEach(key => {
+                    const selected = document.querySelector(`input[name="${key}"]:checked`);
+                    if(selected) {
+                        answered++;
+                        if(selected.value === answers[key]) {
+                            score++;
+                        }
+                    }
+                });
+                
+                if(answered < 5) {
+                    alert('Silakan jawab semua pertanyaan terlebih dahulu!');
+                    return;
+                }
+                
+                const percentage = Math.round((score / 5) * 100);
+                let message = `Anda menjawab ${score} dari 5 pertanyaan dengan benar.\n\n`;
+                
+                if(percentage === 100) {
+                    message += 'Nilai: Sempurna! 🌟\nAnda benar-benar memahami materi starter DOL.';
+                } else if(percentage >= 80) {
+                    message += `Nilai: ${percentage}% - Sangat Baik! 👍\nPemahaman Anda tentang starter DOL sudah baik.`;
+                } else if(percentage >= 60) {
+                    message += `Nilai: ${percentage}% - Baik ✅\nAnda sudah memahami konsep dasar, tapi perlu review lagi beberapa poin penting.`;
+                } else {
+                    message += `Nilai: ${percentage}% - Perlu Belajar Lagi 📚\nSilakan pelajari ulang materi tentang starter DOL, terutama tentang rangkaian kontrol dan proteksi.`;
+                }
+                
+                alert(message);
+                
+                // Update progress if score is good
+                if(percentage >= 80) {
+                    document.querySelector('.progress-fill').style.width = '71%';
+                    document.querySelector('.progress-fill').textContent = '71%';
+                    
+                    // Update evaluation results
+                    const rows = document.querySelectorAll('#hasil table tr');
+                    if(rows.length > 7) {
+                        rows[6].cells[1].textContent = '✓ Selesai';
+                        rows[6].cells[1].style.color = 'var(--success)';
+                        rows[6].cells[1].style.fontWeight = 'bold';
+                        rows[6].cells[2].textContent = percentage;
+                    }
+                }
+            };
+            
+            // Calculate total score in assessment
+            const scoreInputs = document.querySelectorAll('.assessment-table input[type="number"]');
+            scoreInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    let total = 0;
+                    let filled = 0;
+                    
+                    scoreInputs.forEach(inp => {
+                        if(inp.value) {
+                            filled++;
+                            total += parseInt(inp.value) || 0;
+                        }
+                    });
+                    
+                    if(filled === scoreInputs.length) {
+                        const average = total / filled;
+                        document.getElementById('total-score').textContent = average.toFixed(1);
+                    } else {
+                        document.getElementById('total-score').textContent = '-';
+                    }
+                });
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if(this.getAttribute('href') !== '#') {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href');
+                        const targetElement = document.querySelector(targetId);
+                        if(targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 100,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
